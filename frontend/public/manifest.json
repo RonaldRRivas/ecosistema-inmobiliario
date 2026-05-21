@@ -1,0 +1,22 @@
+{
+  "name": "InmoGestión Premium",
+  "short_name": "InmoGestión",
+  "description": "Plataforma integral avanzada para asesores inmobiliarios",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#0a0a0a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

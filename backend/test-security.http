@@ -1,0 +1,140 @@
+### InmoGestión Pro - Security Testing
+### Use REST Client extension in VS Code
+
+@baseUrl = http://localhost:3001/api
+@email = test@example.com
+@password = Test123!@#
+
+### 1. Test Rate Limiting - Register (should block after 3 attempts in 1 minute)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "firstName": "Test",
+  "lastName": "User",
+  "tenantName": "Test Company"
+}
+
+### 2. Test Strong Password Validation (should fail - weak password)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "weak@example.com",
+  "password": "123456",
+  "firstName": "Weak",
+  "lastName": "Password",
+  "tenantName": "Test Company"
+}
+
+### 3. Test Email Validation (should fail - invalid email)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "password": "Test123!@#",
+  "firstName": "Invalid",
+  "lastName": "Email",
+  "tenantName": "Test Company"
+}
+
+### 4. Test Name Validation (should fail - numbers in name)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "numbers@example.com",
+  "password": "Test123!@#",
+  "firstName": "Test123",
+  "lastName": "User456",
+  "tenantName": "Test Company"
+}
+
+### 5. Test Login Rate Limiting (should block after 5 attempts in 1 minute)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "wrongpassword"
+}
+
+### 6. Test Account Lockout (after 5 failed attempts)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "wrongpassword"
+}
+
+### 7. Test Successful Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 8. Test Protected Route without Token (should fail)
+GET {{baseUrl}}/auth/profile
+
+### 9. Test Protected Route with Invalid Token (should fail)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer invalid.token.here
+
+### 10. Test Protected Route with Valid Token (should succeed)
+# First login and copy the accessToken, then use it here
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+### 11. Test Refresh Token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN_HERE"
+}
+
+### 12. Test CORS (should fail from unauthorized origin)
+# This needs to be tested from a browser or with Origin header
+GET {{baseUrl}}/auth/profile
+Origin: https://malicious-site.com
+
+### 13. Test SQL Injection Prevention (should be sanitized)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com' OR '1'='1",
+  "password": "anything"
+}
+
+### 14. Test XSS Prevention (should be sanitized)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "xss@example.com",
+  "password": "Test123!@#",
+  "firstName": "<script>alert('XSS')</script>",
+  "lastName": "User",
+  "tenantName": "Test Company"
+}
+
+### 15. Test Extra Fields Rejection (should fail - extra field)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "extra@example.com",
+  "password": "Test123!@#",
+  "firstName": "Extra",
+  "lastName": "Fields",
+  "tenantName": "Test Company",
+  "maliciousField": "should be rejected"
+}

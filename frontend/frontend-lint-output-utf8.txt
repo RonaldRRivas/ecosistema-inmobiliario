@@ -1,0 +1,43 @@
+﻿
+> frontend@0.1.0 lint
+> eslint
+
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\app\(auth)\register\page.tsx
+  7:10  warning  'Building2' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\app\(dashboard)\agenda\page.tsx
+   5:62  warning  'Tag' is defined but never used                                                                                       @typescript-eslint/no-unused-vars
+   5:67  warning  'CheckCircle2' is defined but never used                                                                              @typescript-eslint/no-unused-vars
+  54:6   warning  React Hook useEffect has a missing dependency: 'fetchAppointments'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\app\(dashboard)\clientes\page.tsx
+  5:50  warning  'Tags' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\app\(dashboard)\mensajes\page.tsx
+   5:51  warning  'Trash2' is defined but never used                        @typescript-eslint/no-unused-vars
+   5:59  warning  'Edit' is defined but never used                          @typescript-eslint/no-unused-vars
+   5:95  warning  'Send' is defined but never used                          @typescript-eslint/no-unused-vars
+   6:18  warning  'AnimatePresence' is defined but never used               @typescript-eslint/no-unused-vars
+  80:10  warning  'loadingTemplates' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  81:10  warning  'selectedTemplate' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  81:28  warning  'setSelectedTemplate' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\app\(dashboard)\propiedades\page.tsx
+    5:80  warning  'Globe' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  172:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\app\(dashboard)\prospectos\page.tsx
+  5:50  warning  'Users' is defined but never used       @typescript-eslint/no-unused-vars
+  5:57  warning  'DollarSign' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\components\forms\PropertyForm.tsx
+  492:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Ronald\Desktop\proyectos\inmobiliaria antigravity\frontend\src\components\ui\ShareModal.tsx
+  4:10  warning  'motion' is defined but never used           @typescript-eslint/no-unused-vars
+  4:18  warning  'AnimatePresence' is defined but never used  @typescript-eslint/no-unused-vars
+  5:10  warning  'X' is defined but never used                @typescript-eslint/no-unused-vars
+
+Ô£û 20 problems (0 errors, 20 warnings)
+

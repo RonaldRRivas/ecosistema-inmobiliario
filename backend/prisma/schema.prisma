@@ -1,0 +1,286 @@
+// InmoGestión Pro - Schema de Base de Datos
+// Prisma + SQLite
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// MODELO DE ARQUITECTURA MULTI-TENANT (EMPRESAS)
+// ==========================================
+
+model Tenant {
+  id         String   @id @default(uuid())
+  name       String
+  subdomain  String?  @unique
+  logoUrl    String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relaciones
+  users            User[]
+  clients          Client[]
+  properties       Property[]
+  prospects        Prospect[]
+  appointments     Appointment[]
+  interactions     Interaction[]
+  tasks            Task[]
+  messageTemplates MessageTemplate[]
+
+  @@map("tenants")
+}
+
+// ==========================================
+// MODELOS DE NEGOCIO Y AUTENTICACIÓN
+// ==========================================
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  firstName String
+  lastName  String
+  phone     String?
+  avatar    String?
+  role      String   @default("ASESOR") // ADMIN, ASESOR, SUPERVISOR
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  // Relaciones
+  clients                    Client[]
+  properties                 Property[]
+  appointments               Appointment[]
+  prospects                  Prospect[]
+  interactions               Interaction[]
+  tasks                      Task[]
+  googleCalendarIntegration  GoogleCalendarIntegration?
+
+  @@map("users")
+}
+
+model Client {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName  String
+  email     String?
+  phone     String
+  whatsapp  String?
+  source    String   @default("DIRECTO") // WEB, REFERIDO, REDES, PORTAL, DIRECTO, OTRO
+  notes     String?
+  tags      String?  // JSON string array
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  // Relaciones
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  appointments Appointment[]
+  prospects    Prospect[]
+  interactions Interaction[]
+  interests    PropertyInterest[]
+
+  @@map("clients")
+}
+
+model Property {
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  type         String   // CASA, APARTAMENTO, TERRENO, LOCAL, OFICINA, BODEGA
+  operation    String   // VENTA, ALQUILER, VENTA_ALQUILER
+  status       String   @default("DISPONIBLE") // DISPONIBLE, RESERVADA, VENDIDA, ALQUILADA, NO_DISPONIBLE
+  price        Float
+  currency     String   @default("USD")
+  area         Float?
+  bedrooms     Int?
+  bathrooms    Int?
+  parkingSpaces Int?
+  address      String
+  city         String
+  state        String
+  zipCode      String?
+  latitude     Float?
+  longitude    Float?
+  features     String?  // JSON string
+  images       String?  // JSON string array de URLs
+  isActive     Boolean  @default(true)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  // Relaciones
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  appointments Appointment[]
+  interests    PropertyInterest[]
+
+  @@map("properties")
+}
+
+model Prospect {
+  id           String   @id @default(uuid())
+  stage        String   @default("NUEVO") // NUEVO, CONTACTADO, INTERESADO, VISITA, NEGOCIACION, CIERRE, PERDIDO
+  score        Int      @default(0) // 0-100
+  budget       Float?
+  propertyType String?
+  desiredArea  String?
+  notes        String?
+  priority     String   @default("MEDIA") // ALTA, MEDIA, BAJA
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  // Relaciones
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id])
+  userId   String
+  user     User   @relation(fields: [userId], references: [id])
+
+  @@map("prospects")
+}
+
+model Appointment {
+  id            String   @id @default(uuid())
+  title         String
+  description   String?
+  type          String   // VISITA, REUNION, LLAMADA, FIRMA, OTRO
+  status        String   @default("PROGRAMADA") // PROGRAMADA, CONFIRMADA, COMPLETADA, CANCELADA, NO_ASISTIO
+  startDate     DateTime
+  endDate       DateTime
+  location      String?
+  googleEventId String?
+  reminderSent  Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  // Relaciones
+  clientId   String
+  client     Client    @relation(fields: [clientId], references: [id])
+  propertyId String?
+  property   Property? @relation(fields: [propertyId], references: [id])
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+
+  @@map("appointments")
+}
+
+model Interaction {
+  id          String   @id @default(uuid())
+  type        String   // LLAMADA, WHATSAPP, EMAIL, VISITA, NOTA
+  description String
+  date        DateTime @default(now())
+  metadata    String?  // JSON extra data
+  createdAt   DateTime @default(now())
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  // Relaciones
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id])
+  userId   String
+  user     User   @relation(fields: [userId], references: [id])
+
+  @@map("interactions")
+}
+
+model PropertyInterest {
+  id        String   @id @default(uuid())
+  notes     String?
+  rating    Int?     // 1-5 interés del cliente
+  createdAt DateTime @default(now())
+
+  clientId   String
+  client     Client   @relation(fields: [clientId], references: [id])
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id])
+
+  @@unique([clientId, propertyId])
+  @@map("property_interests")
+}
+
+model Task {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  status      String    @default("PENDIENTE") // PENDIENTE, EN_PROGRESO, COMPLETADA
+  priority    String    @default("MEDIA") // ALTA, MEDIA, BAJA
+  dueDate     DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  // Relaciones
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@map("tasks")
+}
+
+model MessageTemplate {
+  id        String   @id @default(uuid())
+  name      String
+  channel   String   // WHATSAPP, EMAIL
+  subject   String?  // Solo para EMAIL
+  body      String
+  variables String?  // JSON string array de variables disponibles
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relación con Tenant
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@map("message_templates")
+}
+
+model GoogleCalendarIntegration {
+  id            String   @id @default(uuid())
+  accessToken   String
+  refreshToken  String?
+  expiresAt     DateTime
+  googleEmail   String
+  isActive      Boolean  @default(true)
+  lastSyncedAt  DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relaciones
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@map("google_calendar_integrations")
+}

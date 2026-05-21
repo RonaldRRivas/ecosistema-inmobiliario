@@ -1,0 +1,40 @@
+﻿
+> frontend@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.2.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 11.8s
+  Running TypeScript ...
+node.exe : Failed to type check.
+En C:\Program Files\nodejs\npm.ps1: 29 Carácter: 3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to type check.:String) [], 
+    RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+./src/app/(dashboard)/prospectos/page.tsx:334:11
+Type error: Type 'EditableProspect | undefined' is not assignable to type 
+'(Partial<ProspectFormData> & { id?: string | undefined; }) | undefined'.
+  Type 'EditableProspect' is not assignable to type 'Partial<ProspectFormData> 
+& { id?: string | undefined; }'.
+    Type 'EditableProspect' is not assignable to type 
+'Partial<ProspectFormData>'.
+      Types of property 'budget' are incompatible.
+        Type 'number | undefined' is not assignable to type 'string | 
+undefined'.
+          Type 'number' is not assignable to type 'string'.
+
+  [90m332 |[0m           }}
+  [90m333 |[0m           isEditing={isEditing}
+[31m[1m>[0m [90m334 |[0m           prospect={selectedProspect ?? 
+[36mundefined[0m}
+  [90m    |[0m           [31m[1m^[0m
+  [90m335 |[0m         />
+  [90m336 |[0m       </[33mModal[0m>
+  [90m337 |[0m
+Next.js build worker exited with code: 1 and signal: null
